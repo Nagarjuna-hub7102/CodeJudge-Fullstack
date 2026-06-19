@@ -1,0 +1,95 @@
+services:
+   mysql:
+      image: mysql:8.3
+      container_name: codejudge-mysql
+
+      restart: unless-stopped
+
+      environment:
+        MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+        MYSQL_DATABASE: code_judge
+
+      ports:
+         - "3307:3306"  
+
+
+      volumes:
+         - mysql-data:/var/lib/mysql
+         - ./database/codejudge.sql:/docker-entrypoint-initdb.d/codejudge.sql   
+
+
+      networks:
+         - codejudge-network   
+
+
+      healthcheck:
+         test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD}"]
+         interval: 10s
+         timeout: 5s
+         retries: 10
+         start_period: 30s   
+
+
+   backend:
+      build:
+         context: ./backend
+         dockerfile: Dockerfile
+      
+      container_name: codejudge-backend
+
+      restart: unless-stopped
+
+      depends_on:
+       mysql:
+        condition: service_healthy
+
+      ports:
+        - "5000:5000"   
+
+      environment:
+        DB_URL: ${DB_URL}
+        DB_USERNAME: ${DB_USERNAME}
+        DB_PASSWORD: ${DB_PASSWORD}
+
+        JWT_SECRET: ${JWT_SECRET}
+        JUDGE0_API_KEY: ${JUDGE0_API_KEY}
+        OPENAI_API_KEY: ${OPENAI_API_KEY}
+      
+      networks:
+        - codejudge-network
+
+
+
+
+   frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    container_name: codejudge-frontend
+
+    restart: unless-stopped
+
+    depends_on:
+      - backend
+
+
+    ports:
+      - "3000:80"
+
+    networks:
+      - codejudge-network       
+
+
+
+
+
+
+
+
+volumes:
+  mysql-data:
+
+networks:
+  codejudge-network:
+    driver: bridge
