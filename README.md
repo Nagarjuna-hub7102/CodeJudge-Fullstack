@@ -1,70 +1,178 @@
-# Getting Started with Create React App
+# 🚀 CodeJudge
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A Full-Stack Online Coding Platform built with **React.js**, **Spring Boot**, **MySQL**, **Docker**, **Judge0 API**, and **OpenAI API**.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## 📖 Project Overview
 
-### `npm start`
+CodeJudge is a full-stack online coding platform designed to help users practice **Data Structures and Algorithms (DSA)** by solving programming problems in an interactive coding environment.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+The platform allows users to browse coding problems, write solutions using an integrated code editor, execute code in multiple programming languages through the **Judge0 API**, and submit solutions against predefined test cases.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+To provide a secure and scalable experience, the application uses **JWT-based authentication** with **Spring Security** and stores user progress, submissions, and favorite problems in a **MySQL** database.
 
-### `npm test`
+The project also integrates the **OpenAI API** to assist administrators in generating structured test cases for coding problems, reducing the effort required to create high-quality programming challenges.
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+The application is fully containerized using **Docker** and **Docker Compose**, allowing the complete stack (React, Spring Boot, and MySQL) to run consistently across different environments.
 
-### `npm run build`
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## ✨ Features
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### 🔐 Authentication & Security
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+* Secure user registration and login
+* JWT-based authentication and authorization
+* Role-based access control (Admin/User)
+* Session expiration handling
 
-### `npm run eject`
+### 💻 Online Coding Environment
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Integrated Monaco Code Editor
+- Execute and submit code in **Java, Python, C++, and JavaScript**
+- Run code with custom inputs
+- Submit solutions against predefined test cases
+- Real-time code execution using the Judge0 API
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### 📚 Problem Management
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+* Browse coding problems
+* Filter problems by category and difficulty
+* View detailed problem descriptions
+* Mark and manage favorite problems
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### 📊 Progress Tracking
 
-## Learn More
+* Track solved problems
+* View submission history
+* Monitor coding progress
+* Profile dashboard with coding statistics
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### 🤖 AI Integration
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+* Generate structured test cases using the OpenAI API
+* Reduce manual effort in creating coding challenges
 
-### Code Splitting
+### 🐳 Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+* Dockerized React frontend
+* Dockerized Spring Boot backend
+* MySQL database container
+* Docker Compose for multi-container orchestration
 
-### Analyzing the Bundle Size
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## 🛠 Tech Stack
 
-### Making a Progressive Web App
+| Category                 | Technologies                                     |
+| ------------------------ | ------------------------------------------------ |
+| **Frontend**             | React.js, HTML5, Tailwind CSS, Monaco Editor     |
+| **Backend**              | Spring Boot, REST APIs                           |
+| **Programming Language** | Java 17                                          |
+| **Security**             | Spring Security, JWT Authentication              |
+| **Database**             | MySQL, Spring Data JPA, Hibernate                |
+| **Code Execution**       | Judge0 API                                       |
+| **AI Integration**       | OpenAI API                                       |
+| **Containerization**     | Docker, Docker Compose                           |
+| **Build Tools**          | Maven, npm                                       |
+| **Version Control**      | Git, GitHub                                      |
+| **Development Tools**    | IntelliJ IDEA, VS Code, MySQL Workbench, Postman |
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+  
+## 🏗 Architecture
 
-### Advanced Configuration
+```text
+                     User
+                       │
+                       ▼
+              React.js Frontend
+                       │
+                 REST API Calls
+                       │
+                       ▼
+            Spring Boot Backend
+         ┌──────────┼──────────┐
+         │          │          │
+         ▼          ▼          ▼
+      MySQL      Judge0 API   OpenAI API
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## 📁 Project Structure
 
-### Deployment
+```text
+CodeJudge/
+├── backend/              # Spring Boot backend application
+├── frontend/             # React.js frontend application
+├── database/             # Database initialization scripts
+│   └── codejudge.sql
+├── docker-compose.yml    # Multi-container Docker configuration
+├── .gitignore
+├── README.md
+└── .env.example          # Example environment variables (recommended)
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
 
-### `npm run build` fails to minify
+## ⚙️ Getting Started
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+### Prerequisites
+
+Before running the project, ensure the following tools are installed:
+
+* Java 17
+* Node.js (v18 or later)
+* Docker & Docker Compose
+* Git
+
+---
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Nagarjuna-hub7102/CodeJudge-Fullstack.git
+cd CodeJudge-Fullstack
+```
+
+---
+
+### Configure Environment Variables
+
+Create a `.env` file in the project root and configure the required environment variables.
+
+Example:
+
+```env
+MYSQL_ROOT_PASSWORD=your_mysql_password
+
+DB_URL=jdbc:mysql://mysql:3306/code_judge?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+DB_USERNAME=root
+DB_PASSWORD=your_mysql_password
+
+JWT_SECRET=your_jwt_secret
+
+JUDGE0_API_KEY=your_judge0_api_key
+
+OPENAI_API_KEY=your_openai_api_key
+```
+
+---
+
+### Run the Application
+
+Build and start all services using Docker Compose:
+
+```cmd
+docker compose up --build
+```
+
+---
+
+### Access the Application
+
+| Service  | URL                   |
+| -------- | --------------------- |
+| Frontend | http://localhost:3000 |
+| Backend  | http://localhost:5000 |
+| MySQL    | localhost:3307        |
+
+```
+```
+
